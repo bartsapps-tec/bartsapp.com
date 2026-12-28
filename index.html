@@ -1,5 +1,83 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bart's Apps</title><link rel="icon" href="/favicon.ico">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#132A40,#0B1826)}img{width:min(70vw,520px)}</style></head>
-<body><img src="/marca/logo-horizontal-branca.svg" alt="Bart's Apps"></body></html>
+<html lang="pt-BR" class="sem3d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bart's Apps: tecnologia que simplifica</title>
+<meta name="description" content="A Bart's Apps desenvolve aplicativos para celular e computador e publica ebooks digitais. Conheça o Simple Agenda, o GOShape, o GuardianMemory e o T-Acervo.">
+<meta name="theme-color" content="#132A40">
+<link rel="canonical" href="https://bartsapp.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/marca/icone-256.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Bart's Apps">
+<meta property="og:url" content="https://bartsapp.com/">
+<meta property="og:title" content="Bart's Apps">
+<meta property="og:description" content="Tecnologia que simplifica. Soluções que fazem crescer.">
+<meta property="og:image" content="https://bartsapp.com/marca/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
+<script>document.documentElement.className = 'js'</script>
+<script type="module" src="/roteiro.js" onerror="document.documentElement.className='sem3d'"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<canvas class="palco" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a href="#inicio" aria-label="Bart's Apps, início"><img src="/marca/simbolo-branco.svg" alt="" width="34" height="34"></a>
+  <nav aria-label="Principal"><a href="#simple-agenda">Aplicativos</a><a href="#empresa">A empresa</a></nav>
+</header>
+
+<main id="conteudo">
+  <section class="capa" id="inicio">
+    <h1><span class="so-leitor">Bart's Apps</span><svg class="nome" viewBox="157.4 56.4 286 54.2" aria-hidden="true"><path d="M161.23 98 L161.23 91.57 L173.38 91.57 C175.79 91.57 177.56 91.07 178.69 90.06 C179.81 89.05 180.37 87.67 180.37 85.94 L180.37 85.85 C180.37 84.06 179.86 82.64 178.83 81.6 C177.8 80.56 176.22 80.05 174.09 80.05 L161.23 80.05 L161.23 73.7 L174.09 73.7 C175.95 73.7 177.38 73.24 178.36 72.33 C179.34 71.41 179.83 70.1 179.83 68.41 L179.83 68.41 C179.83 66.71 179.32 65.42 178.28 64.54 C177.24 63.66 175.71 63.22 173.69 63.22 L161.23 63.22 L161.23 56.82 L174.34 56.82 C178.38 56.82 181.44 57.81 183.53 59.8 C185.62 61.78 186.66 64.51 186.66 67.98 L186.66 67.98 C186.66 70.21 186.01 72.14 184.71 73.77 C183.4 75.41 181.46 76.45 178.87 76.9 C181.51 77.28 183.56 78.36 185.02 80.14 C186.47 81.93 187.2 84.11 187.2 86.7 L187.2 86.79 C187.2 90.24 186.1 92.97 183.91 94.98 C181.72 96.99 178.69 98 174.82 98 Z M157.83 98 L157.83 56.82 L164.6 56.82 L164.6 98 Z"/><path d="M210.6 98 L210.6 79.37 C210.6 77.72 210.12 76.45 209.16 75.54 C208.19 74.64 206.81 74.18 205.02 74.18 C203.91 74.18 202.8 74.36 201.69 74.71 C200.59 75.06 199.61 75.56 198.76 76.22 L194.23 72.43 C195.38 71.09 196.89 70.04 198.76 69.3 C200.63 68.55 202.71 68.18 204.99 68.18 C208.75 68.18 211.67 69.13 213.74 71.04 C215.82 72.95 216.86 75.64 216.86 79.11 L216.86 98 Z M202.9 98.42 C199.54 98.42 197.01 97.68 195.32 96.19 C193.63 94.7 192.79 92.41 192.79 89.33 C192.79 86.41 193.64 84.22 195.34 82.78 C197.03 81.33 199.58 80.61 202.98 80.61 L210.85 80.61 L211.25 85.88 L203.01 85.88 C201.67 85.88 200.66 86.16 199.99 86.73 C199.32 87.3 199 88.16 199.02 89.33 C199 90.56 199.42 91.47 200.29 92.07 C201.16 92.66 202.47 92.95 204.23 92.93 C206.36 92.95 207.96 92.72 209.01 92.25 C210.07 91.78 210.6 91.03 210.6 90.01 L211.19 94.23 C210.87 95.18 210.3 95.96 209.48 96.58 C208.66 97.21 207.68 97.67 206.55 97.97 C205.42 98.27 204.2 98.42 202.9 98.42 Z"/><path d="M224.57 98 L224.57 68.6 L231.62 68.6 L231.62 98 Z M240.94 76.16 C240.49 75.67 239.93 75.3 239.27 75.05 C238.61 74.79 237.84 74.66 236.98 74.66 C235.28 74.66 233.96 75.17 233.03 76.18 C232.09 77.19 231.62 78.59 231.62 80.38 L231.03 73.73 C231.88 71.99 232.98 70.63 234.34 69.65 C235.7 68.67 237.21 68.18 238.87 68.18 C240.14 68.18 241.29 68.37 242.33 68.76 C243.37 69.15 244.28 69.72 245.08 70.47 Z"/><path d="M256.75 98.14 C254.24 98.14 252.42 97.47 251.29 96.13 C250.15 94.79 249.59 92.86 249.59 90.35 L249.59 60.05 L256.36 60.05 L256.36 89.42 C256.36 90.12 256.5 90.66 256.78 91.06 C257.06 91.46 257.48 91.66 258.03 91.66 L260.38 91.66 L260.38 98.14 Z M246.56 74.52 L246.56 68.6 L260.38 68.6 L260.38 74.52 Z"/><path d="M285.89 98.42 C283.26 98.42 280.82 98.06 278.57 97.32 C276.31 96.58 274.34 95.52 272.66 94.12 L272.66 94.12 L276.77 89.02 L276.77 89.02 C278.28 90.08 279.81 90.88 281.37 91.43 C282.93 91.98 284.43 92.25 285.89 92.25 C287.94 92.25 289.51 91.97 290.57 91.42 C291.64 90.86 292.17 90.04 292.17 88.97 C292.17 87.98 291.81 87.3 291.08 86.91 C290.36 86.53 289.41 86.27 288.24 86.15 C287.07 86.02 285.81 85.9 284.47 85.77 C283.24 85.63 282.03 85.46 280.83 85.24 C279.63 85.02 278.54 84.65 277.55 84.12 C276.55 83.59 275.76 82.81 275.17 81.76 C274.57 80.71 274.27 79.29 274.27 77.5 C274.27 74.46 275.28 72.14 277.28 70.56 C279.28 68.97 282.19 68.18 286 68.18 C288.26 68.18 290.44 68.5 292.53 69.14 C294.61 69.78 296.52 70.73 298.23 71.97 L298.23 71.97 L294.18 76.9 L294.18 76.9 C292.81 76.07 291.41 75.44 290.01 75 C288.6 74.57 287.24 74.35 285.91 74.35 C284.14 74.35 282.79 74.61 281.86 75.12 C280.94 75.63 280.48 76.38 280.48 77.38 C280.48 78.1 280.8 78.63 281.44 78.97 C282.08 79.31 282.93 79.54 283.97 79.65 C285.02 79.76 286.15 79.88 287.36 79.99 C288.62 80.1 289.9 80.26 291.2 80.47 C292.49 80.68 293.67 81.06 294.75 81.63 C295.83 82.2 296.7 83.05 297.36 84.18 C298.02 85.31 298.35 86.87 298.35 88.85 C298.35 91.97 297.29 94.34 295.16 95.97 C293.04 97.61 289.95 98.42 285.89 98.42 Z"/><path d="M316.32 98 L331.78 56.82 L336.71 56.82 L352.18 98 L344.9 98 L334.25 67.33 L323.63 98 Z M323.6 90.18 L323.6 83.7 L345.26 83.7 L345.26 90.18 Z"/><path d="M356.77 109.95 L356.77 68.6 L363.54 68.6 L363.54 109.95 Z M370.65 98.42 C368.88 98.42 367.34 97.99 366.03 97.11 C364.73 96.23 363.77 94.99 363.15 93.38 L363.54 86.96 C363.54 88.09 363.74 89.04 364.14 89.82 C364.53 90.59 365.1 91.18 365.85 91.6 C366.6 92.02 367.52 92.22 368.61 92.22 C370.31 92.22 371.62 91.69 372.53 90.64 C373.45 89.58 373.91 88.08 373.91 86.13 L373.91 80.61 C373.91 78.63 373.45 77.09 372.53 76.01 C371.62 74.92 370.31 74.38 368.61 74.38 C367.52 74.38 366.6 74.58 365.85 74.99 C365.1 75.4 364.53 75.99 364.14 76.77 C363.74 77.56 363.54 78.52 363.54 79.65 L362.95 73.56 C363.78 71.84 364.87 70.52 366.23 69.58 C367.59 68.65 369.11 68.18 370.79 68.18 C373.94 68.18 376.38 69.25 378.1 71.41 C379.82 73.56 380.68 76.62 380.68 80.58 L380.68 86.13 C380.68 90.02 379.8 93.04 378.06 95.2 C376.31 97.35 373.84 98.42 370.65 98.42 Z"/><path d="M387.82 109.95 L387.82 68.6 L394.59 68.6 L394.59 109.95 Z M401.7 98.42 C399.92 98.42 398.39 97.99 397.08 97.11 C395.78 96.23 394.82 94.99 394.19 93.38 L394.59 86.96 C394.59 88.09 394.79 89.04 395.18 89.82 C395.58 90.59 396.15 91.18 396.9 91.6 C397.64 92.02 398.56 92.22 399.66 92.22 C401.36 92.22 402.67 91.69 403.58 90.64 C404.5 89.58 404.96 88.08 404.96 86.13 L404.96 80.61 C404.96 78.63 404.5 77.09 403.58 76.01 C402.67 74.92 401.36 74.38 399.66 74.38 C398.56 74.38 397.64 74.58 396.9 74.99 C396.15 75.4 395.58 75.99 395.18 76.77 C394.79 77.56 394.59 78.52 394.59 79.65 L394 73.56 C394.83 71.84 395.92 70.52 397.28 69.58 C398.64 68.65 400.16 68.18 401.84 68.18 C404.99 68.18 407.43 69.25 409.15 71.41 C410.86 73.56 411.72 76.62 411.72 80.58 L411.72 86.13 C411.72 90.02 410.85 93.04 409.1 95.2 C407.36 97.35 404.89 98.42 401.7 98.42 Z"/><path d="M429.69 98.42 C427.06 98.42 424.62 98.06 422.37 97.32 C420.11 96.58 418.14 95.52 416.46 94.12 L416.46 94.12 L420.57 89.02 L420.57 89.02 C422.08 90.08 423.61 90.88 425.17 91.43 C426.73 91.98 428.24 92.25 429.69 92.25 C431.75 92.25 433.31 91.97 434.38 91.42 C435.44 90.86 435.98 90.04 435.98 88.97 C435.98 87.98 435.61 87.3 434.89 86.91 C434.16 86.53 433.21 86.27 432.04 86.15 C430.87 86.02 429.61 85.9 428.27 85.77 C427.05 85.63 425.83 85.46 424.63 85.24 C423.43 85.02 422.34 84.65 421.35 84.12 C420.36 83.59 419.56 82.81 418.97 81.76 C418.38 80.71 418.08 79.29 418.08 77.5 C418.08 74.46 419.08 72.14 421.08 70.56 C423.08 68.97 425.99 68.18 429.8 68.18 C432.07 68.18 434.24 68.5 436.33 69.14 C438.42 69.78 440.32 70.73 442.04 71.97 L442.04 71.97 L437.99 76.9 L437.99 76.9 C436.61 76.07 435.22 75.44 433.81 75 C432.4 74.57 431.04 74.35 429.72 74.35 C427.94 74.35 426.59 74.61 425.67 75.12 C424.74 75.63 424.28 76.38 424.28 77.38 C424.28 78.1 424.6 78.63 425.24 78.97 C425.88 79.31 426.73 79.54 427.78 79.65 C428.82 79.76 429.95 79.88 431.16 79.99 C432.43 80.1 433.71 80.26 435 80.47 C436.29 80.68 437.48 81.06 438.55 81.63 C439.63 82.2 440.5 83.05 441.16 84.18 C441.82 85.31 442.15 86.87 442.15 88.85 C442.15 91.97 441.09 94.34 438.96 95.97 C436.84 97.61 433.75 98.42 429.69 98.42 Z"/><path class="apostrofo" d="M264.69 73.33 L264.69 56.82 L271.6 56.82 L271.6 66.48 Z"/></svg></h1>
+    <p class="frase">Tecnologia que simplifica.</p>
+    <a class="botao" href="#simple-agenda">Ver os aplicativos</a>
+  </section>
+
+  <section class="app" id="simple-agenda"><div class="texto">
+    <img class="reserva" src="/marca/apps/sa.svg" alt="" loading="lazy">
+    <h2>Simple Agenda</h2>
+    <p><span>O paciente confirma pelo WhatsApp.</span> <span>A recepção vê na hora.</span></p>
+    <a class="botao" href="https://simpleagenda.com.br">Abrir simpleagenda.com.br</a>
+  </div></section>
+
+  <section class="app" id="goshape"><div class="texto">
+    <img class="reserva" src="/marca/apps/go.svg" alt="" loading="lazy">
+    <h2>GOShape</h2>
+    <p><span>Fotografe o prato.</span> <span>A Capitu cuida do resto.</span></p>
+    <a class="botao" href="https://goshape.app">Abrir goshape.app</a>
+  </div></section>
+
+  <section class="app" id="guardianmemory"><div class="texto">
+    <img class="reserva" src="/marca/apps/gm.svg" alt="" loading="lazy">
+    <h2>GuardianMemory</h2>
+    <p>Gerenciador de tarefas para Windows.</p>
+    <a class="botao" href="https://github.com/bartsapps-tec/GuardianMemory">Ver no GitHub</a>
+  </div></section>
+
+  <section class="app" id="t-acervo"><div class="texto">
+    <img class="reserva" src="/marca/apps/ta.svg" alt="" loading="lazy">
+    <h2>T-Acervo</h2>
+    <p>Seus arquivos na nuvem, sem pagar todo mês.</p>
+    <a class="botao" href="https://t-acervo.com">Abrir t-acervo.com</a>
+  </div></section>
+
+  <section class="empresa" id="empresa"><div class="texto">
+    <h2><span>Tecnologia que simplifica.</span> <span>Soluções que fazem crescer.</span></h2>
+    <p>A Bart's Apps Tecnologia desenvolve aplicativos para celular e computador e publica ebooks digitais. Unimos inovação, design e simplicidade para ajudar pessoas e empresas a trabalhar melhor, todos os dias.</p>
+  </div></section>
+</main>
+
+<footer class="rodape">
+  <img src="/marca/logo-horizontal-branca.svg" alt="Bart's Apps" width="172" height="49">
+  <nav aria-label="Aplicativos"><a href="https://simpleagenda.com.br">Simple Agenda</a><a href="https://goshape.app">GOShape</a><a href="https://github.com/bartsapps-tec/GuardianMemory">GuardianMemory</a><a href="https://t-acervo.com">T-Acervo</a></nav>
+  <p><span>© 2026 Bart's Apps Tecnologia</span><a href="/painel-maestro/privacidade/">Privacidade do Painel Maestro</a></p>
+</footer>
+</body>
+</html>
