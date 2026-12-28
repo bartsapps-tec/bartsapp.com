@@ -81,6 +81,13 @@ h2 { font-size: clamp(38px, 5vw, 124px); font-weight: 600; line-height: 1; lette
 .rodape a { padding: 8px 0; text-decoration: none; transition: color .25s; }
 .rodape span { padding: 8px 0; }
 .rodape a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+/* seta para voltar ao menu: o arco das duas peças do alto da logo */
+.subir { position: fixed; z-index: 3; right: max(16px, calc(var(--margem) / 2 - 24px)); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 24px 24px 10px 10px; background: #12263a; box-shadow: inset 0 0 0 1.5px #b4cbd98c, 0 6px 18px #050c1466; transition: background .25s, opacity .3s, transform .5s var(--sai), visibility .3s; }
+.subir svg { width: 24px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--sai); }
+.subir:hover { background: #24506f; }
+.subir:hover svg { transform: translateY(-3px); }
+.subir:not(.sim) { opacity: 0; visibility: hidden; transform: translateY(14px); }
+@media (max-width: 1023px) { .rodape p { padding-right: 34px; } }
 .mao, .mao main { cursor: pointer; }
 
 /* em pé: texto em cima, peças embaixo */
