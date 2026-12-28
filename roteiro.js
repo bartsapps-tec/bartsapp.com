@@ -6,6 +6,9 @@ const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const palco = criarPalco($('.palco'), { parado });
 const sem3d = () => { raiz.className = 'sem3d'; };
 
+// quem não tem programa de email no computador fica com o endereço copiado
+$('.email').addEventListener('click', e => navigator.clipboard?.writeText(e.currentTarget.href.slice(7)).then(() => { const b = $('.email'); b.textContent = 'Email copiado'; setTimeout(() => { b.textContent = 'Enviar email'; }, 2500); }, () => {}));
+
 if (!palco) sem3d(); else {
   const secoes = todos('main > section'), letras = todos('.nome path:not(.apostrofo)'), apostrofo = $('.apostrofo');
   const depois = [$('.frase'), $('.capa .botao')];
