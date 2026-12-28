@@ -64,6 +64,9 @@ main h1, main h2, main p, main a { pointer-events: auto; }
 h2 { font-size: clamp(38px, 5vw, 124px); font-weight: 600; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
 .texto p { max-width: 21em; margin-top: clamp(14px, 1.5vw, 36px); color: var(--claro); font-size: clamp(19px, 1.75vw, 42px); line-height: 1.32; text-wrap: balance; }
 .texto span { display: block; }
+/* ainda não lançado: o ponto açafrão da logo no lugar do botão */
+.texto .breve { display: flex; align-items: center; gap: .6em; margin-top: clamp(24px, 2.6vw, 58px); color: #fff; font-size: clamp(17px, 1.12vw, 25px); font-weight: 600; }
+.breve::before { content: ''; width: .62em; height: .62em; border-radius: 50%; background: var(--acafrao); }
 .empresa { min-height: 100vh; min-height: 100svh; }
 .empresa .texto { width: min(52vw, 1560px); }
 .empresa h2 { font-size: clamp(32px, 3.7vw, 92px); line-height: 1.06; }

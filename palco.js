@@ -107,14 +107,15 @@ const PECAS = [
 const APAGADA = [cor('#1B3A56'), cor('#122A40')];
 const CAPA = [null, [cor('#8ED0E4'), cor('#3C93B0')], null, [cor('#2C5678'), cor('#16324B')]];
 const LOGO = [[cor('#FFFFFF'), cor('#C3D2DD')], CAPA[1], [cor('#FFFFFF'), cor('#C3D2DD')], [cor('#FFFFFF'), cor('#C3D2DD')]];
-export const ORDEM = [1, 0, 2, 3];  // qual peça cada aplicativo ocupa, na ordem da página
-const CORES_APP = [['#2F7A5A', '#173B2C'], ['#2B437C', '#14213D'], ['#434A55', '#1B1E23'], ['#E4EEF4', '#9DBACA']].map(p => p.map(cor));
-const BRILHO_APP = ['#256350', '#2A5878', '#3C4A5C', '#2F6F8C'].map(cor);
+export const ORDEM = [1, 0, 2, 3, 1, 0];  // qual peça cada aplicativo ocupa, na ordem da página; as do alto recebem dois
+const N = ORDEM.length;
+const CORES_APP = [['#2B437C', '#14213D'], ['#2F7A5A', '#173B2C'], ['#434A55', '#1B1E23'], ['#E4EEF4', '#9DBACA'], ['#DA3A35', '#A3211E'], ['#2B2C31', '#0D0D0F']].map(p => p.map(cor));
+const BRILHO_APP = ['#2A5878', '#256350', '#3C4A5C', '#2F6F8C', '#5E3340', '#4A3340'].map(cor);
 const BRILHO = cor('#2A5878');
 
-const ICONES = {
+const ICONES = {   // na ordem da página, como em ORDEM
   // Simple Agenda: os dias sobem e o dia confirmado fica verde.
-  1: (() => {
+  0: (() => {
     const u = .4636, itens = [];
     for (let l = 0; l < 3; l++) for (let c = 0; c < 3; c++) {
       const meio = l === 1 && c === 1, cinza = cor('#51618A'), verde = cor('#12B886');
@@ -130,7 +131,7 @@ const ICONES = {
     return itens;
   })(),
   // GOShape: a Capitu.
-  0: (() => {
+  1: (() => {
     const u = .43, X = x => (x - 50) * u + 2, Y = y => -(y - 51) * u - 1, itens = [];
     const p = (x, y, w, h, r, H, b, c, atraso, extra) => itens.push({ x: X(x), y: Y(y), w: w * u, h: h * u, r: r * u, H, b, a: cor(c), move: (s, t) => { s.z = mistura(-H - .2, 0, mola((t - atraso) / .8)); extra?.(s, t); } });
     for (const x of [31, 69]) { p(x, 25, 15, 15, 7.49, 2.2, .9, '#A8693F', .42); p(x, 25, 7.6, 7.6, 3.79, 2.5, .3, '#7C4A2D', .46); }
@@ -172,6 +173,20 @@ const ICONES = {
       traco([543.8, 362.6], [597.6, 311.4], '#45C98C', 4.4, 1.2),
     ];
   })(),
+  // Pers'Pro: as três barras da marca sobem, uma carga de cada vez.
+  4: [[20, 32, 10, 40, 5], [33, 25, 9, 30, 4.5], [44.5, 25, 8, 20, 4]].map(([x, y, w, h, r], n) => {
+    const u = .62, y0 = -(y - 31) * u - 1.5, atraso = .15 + n * .22;
+    return { w: w * u, h: h * u, r: r * u - .001, H: 3, b: .9, x: (x - 31.75) * u - 2, y: y0, a: cor('#FFF1E4'), move: (s, t) => {
+      const k = saida((t - atraso) / .6); s.z = mistura(-3.2, 0, mola((t - atraso) / .8)); s.sy = mistura(w / h, 1, k); s.y = y0 - h * u / 2 * (1 - s.sy);
+    } };
+  }),
+  // Painel Maestro: os criativos saem de trás do primeiro, em leque.
+  5: [[[[6, 7], [6, 25], [13, 25], [13, 7]], 3.8, '#E1251B', 0], [[[14.5, 8], [14.5, 24], [19.5, 22.7], [19.5, 9.3]], 2.9, '#B4B6BC', .45], [[[21, 9], [21, 23], [26, 21.4], [26, 10.6]], 2, '#74777F', .7]].map(([pts, H, c, atraso], n) => {
+    const u = 1.32, X = v => (v - 16) * u + 1.6, x = X((pts[0][0] + pts[2][0]) / 2), w = (pts[2][0] - pts[0][0]) * u, h = (pts[1][1] - pts[0][1]) * u;
+    return { contorno: poligono(pts.map(p => [X(p[0]) - x, -(p[1] - 16) * u])), chave: 'painel' + n, w, h, r: .5, H, b: .5, x, y: -1, a: cor(c), move: (s, t) => {
+      const k = saida((t - atraso) / .7); s.x = n ? mistura(X(9.5), x, k) : x; s.z = mistura(-H - .2, 0, mola((t - (n ? atraso - .1 : .1)) / .8));
+    } };
+  }),
 };
 
 /* ---------- programa de luz ---------- */
@@ -307,7 +322,7 @@ export function criarPalco(tela, { parado = false } = {}) {
   gl.enable(gl.DEPTH_TEST);
 
   /* estado */
-  const S = { P: 0, alvo: 0, mx: 0, my: 0, amx: 0, amy: 0, intro: parado ? 99 : 0, ritmo: 1, act: [0, 0, 0, 0], sobre: -1, passa: [0, 0, 0, 0], escala: 1, nome: null };
+  const S = { P: 0, alvo: 0, mx: 0, my: 0, amx: 0, amy: 0, intro: parado ? 99 : 0, ritmo: 1, act: ORDEM.map(() => 0), sobre: -1, passa: [0, 0, 0, 0], escala: 1, nome: null };
   let W = 1, A = 1, larg = 1, altu = 1, cam = null, sujo = true, ultimo = 0, lentos = 0, medidos = 0, quando = {};
   const emPe = () => larg / altu < 1;
 
@@ -315,7 +330,7 @@ export function criarPalco(tela, { parado = false } = {}) {
   function vista(i) {
     const a = larg / altu, pe = emPe(); let h, x, y, gy = 0, gx = 0;
     if (i === 0) { h = pe ? Math.max(96 / a, 208) : 98.2; x = 120 - h * a / 2; y = pe ? 121 - h / 2 : 72.9; }
-    else if (i === 5) { h = pe ? Math.max(134 / a, 290) : Math.max(172, 292 / a); x = pe ? 52 : 52 - .235 * h * a; y = pe ? 54 - .20 * h : 54; }
+    else if (i > N) { h = pe ? Math.max(134 / a, 290) : Math.max(172, 292 / a); x = pe ? 52 : 52 - .235 * h * a; y = pe ? 54 - .20 * h : 54; }
     else {
       const [cx, cy] = PECAS[ORDEM[i - 1]].c; h = pe ? Math.max(80 / a, 172) : Math.max(84, 116 / a);
       x = pe ? cx : cx - .215 * h * a; y = pe ? cy - .17 * h : cy + 1; gy = pe ? -.12 : -.21; gx = pe ? .10 : .08;
@@ -323,8 +338,8 @@ export function criarPalco(tela, { parado = false } = {}) {
     return [x, -y, h, gy, gx];
   }
   function camera() {
-    const i = Math.min(4, Math.floor(S.P)), t = suave5(S.P - i), a = vista(i), b = vista(i + 1), v = a.map((c, k) => mistura(c, b[k], t));
-    v[2] += Math.sin(Math.PI * t) * (i === 4 ? 0 : 16);
+    const i = Math.min(N, Math.floor(S.P)), t = suave5(S.P - i), a = vista(i), b = vista(i + 1), v = a.map((c, k) => mistura(c, b[k], t));
+    v[2] += Math.sin(Math.PI * t) * (i === N ? 0 : 16);
     const gy = v[3] + S.mx * .035, gx = v[4] - S.my * .025, d = v[2] / 2 / Math.tan(FOV / 2);
     const alvo = [v[0], v[1], 3], olho = [alvo[0] + Math.sin(gy) * Math.cos(gx) * d, alvo[1] + Math.sin(gx) * d, alvo[2] + Math.cos(gy) * Math.cos(gx) * d];
     const z = norm(olho.map((c, k) => c - alvo[k])), x = norm(cruz([0, 1, 0], z)), y = cruz(z, x), f = 1 / Math.tan(FOV / 2), as = larg / altu, n = 4, F = 4000;
@@ -349,8 +364,8 @@ export function criarPalco(tela, { parado = false } = {}) {
   const ROLA = 1.02, FIM_ROLA = 2.06, POUSA = 2.68, FIM = 4.4;
   const SAIDAS = [[-34, 46, .7, .5, -.3], [40, 60, .8, -.6, .35], [-30, -52, -.7, .5, .3], [52, -40, -.6, -.7, -.35]];
   // Onde a esfera descansa em cada parada, e por onde passa: ela corre pelos vãos entre as peças.
-  const REPOUSO = [[100, -100, 11, 1], [104.5, -50.5, 14, .62], [50.5, -50.5, 14, .62], [50.5, -104.5, 14, .62], [100, -100, 15, .94], [100, -100, 11, 1]];
-  const DESVIO = [[124, -80, 26, .9], [78, -52, 9, .62], [52, -78, 9, .62], [76, -124, 20, .7], [100, -100, 22, 1]];
+  const REPOUSO = [[100, -100, 11, 1], [104.5, -50.5, 14, .62], [50.5, -50.5, 14, .62], [50.5, -104.5, 14, .62], [100, -100, 15, .94], [104.5, -50.5, 14, .62], [50.5, -50.5, 14, .62], [100, -100, 11, 1]];
+  const DESVIO = [[124, -80, 26, .9], [78, -52, 9, .62], [52, -78, 9, .62], [76, -124, 20, .7], [124, -80, 26, .9], [78, -52, 9, .62], [80, -74, 40, .8]];
   function bola(t) {
     if (t < ROLA) return [0, 0, 9999, 1];
     if (t < POUSA && S.nome) {
@@ -359,20 +374,23 @@ export function criarPalco(tela, { parado = false } = {}) {
       const s = (t - FIM_ROLA) / (POUSA - FIM_ROLA), q = REPOUSO[0];
       return [mistura(fim[0], q[0], s), mistura(fim[1], q[1], s) + Math.sin(Math.PI * s) * 16, mistura(zb, q[2], s) + Math.sin(Math.PI * s) * 46, 1];
     }
-    const i = Math.min(4, Math.floor(S.P)), s = suave5(S.P - i), a = REPOUSO[i], c = DESVIO[i], b = REPOUSO[i + 1], r = [0, 1, 2, 3].map(k => (1 - s) * (1 - s) * a[k] + 2 * s * (1 - s) * c[k] + s * s * b[k]);
+    const i = Math.min(N, Math.floor(S.P)), s = suave5(S.P - i), a = REPOUSO[i], c = DESVIO[i], b = REPOUSO[i + 1], r = [0, 1, 2, 3].map(k => (1 - s) * (1 - s) * a[k] + 2 * s * (1 - s) * c[k] + s * s * b[k]);
     const q = t - POUSA; if (q < .9) r[2] += Math.abs(Math.sin(q * 9.5)) * Math.exp(-6 * q) * 7;
     return r;
   }
 
+  // Qual aplicativo a peça mostra agora: o que está em cena; fora disso, o primeiro dela.
+  const appDe = peca => { const k = ORDEM.findIndex((q, k) => q === peca && Math.abs(S.P - k - 1) < 1); return k < 0 ? ORDEM.indexOf(peca) : k; };
+
   function pinta() {
     camera();
-    const t = S.intro, comeco = suave5(trava(1 - S.P)), fim = suave5(trava(S.P - 4)), focos = PECAS.map((_, i) => suave5(trava(1 - Math.abs(S.P - ORDEM.indexOf(i) - 1))));
+    const t = S.intro, comeco = suave5(trava(1 - S.P)), fim = suave5(trava(S.P - N)), apps = PECAS.map((_, i) => appDe(i)), focos = apps.map(k => suave5(trava(1 - Math.abs(S.P - k - 1))));
     gl.viewport(0, 0, W, A); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const inv = [], fraca = [], est = PECAS.map((p, i) => {
       const foco = focos[i], passa = S.passa[i], app = Math.max(foco, passa * fim * .98), capa = CAPA[i] ? comeco : 0, solida = trava(capa + app + fim);
       let [cA, cB] = APAGADA;
       if (CAPA[i]) { cA = mistura3(cA, CAPA[i][0], capa); cB = mistura3(cB, CAPA[i][1], capa); }
-      cA = mistura3(mistura3(cA, LOGO[i][0], fim), CORES_APP[i][0], app); cB = mistura3(mistura3(cB, LOGO[i][1], fim), CORES_APP[i][1], app);
+      cA = mistura3(mistura3(cA, LOGO[i][0], fim), CORES_APP[apps[i]][0], app); cB = mistura3(mistura3(cB, LOGO[i][1], fim), CORES_APP[apps[i]][1], app);
       const vivo = Math.max(foco, passa * .5);
       let pos = [p.c[0], -p.c[1], mistura(-4.7, -.6, solida) + foco * 9.5 + passa * (1 - foco) * 3.4], rot = [(-.05 - S.my * .10) * vivo, (.10 + S.mx * .14) * vivo, 0];
       const u = (t - (bate(i) - QUEDA)) / QUEDA;
@@ -389,11 +407,11 @@ export function criarPalco(tela, { parado = false } = {}) {
     const qb = t - POUSA; if (qb > 0 && qb < 1.3) ondas.splice(0, 4, 100, -100, 13 + saida(qb / 1.5) * 130, (1 - qb / 1.3) ** 1.6);
 
     const lista = [];
-    S.act.forEach((ta, i) => { if (ta > 0) for (const ic of ICONES[i]) { const s = { x: ic.x, y: ic.y, z: 0, sx: 1, sy: 1, a: ic.a, ic, i }; ic.move(s, ta); lista.push(s); } });
-    const dono = S.act.indexOf(Math.max(...S.act)), T = new Float32Array(104), Q = new Float32Array(104); let n = 0;
+    S.act.forEach((ta, k) => { const i = ORDEM[k]; if (ta > 0 && apps[i] === k) for (const ic of ICONES[k]) { const s = { x: ic.x, y: ic.y, z: 0, sx: 1, sy: 1, a: ic.a, ic, i }; ic.move(s, ta); lista.push(s); } });
+    const dono = ORDEM[S.act.indexOf(Math.max(...S.act))], T = new Float32Array(104), Q = new Float32Array(104); let n = 0;
     for (const s of lista) if (s.i === dono && n < 26) { const w = s.ic.w / 2 * s.sx, h = s.ic.h / 2 * s.sy, a = s.ic.ang || 0; T.set([s.x, s.y, w, h], n * 4); Q.set([Math.min(s.ic.r, w, h), s.z + s.ic.H, Math.cos(a), Math.sin(a)], n * 4); n++; }
 
-    const brilho = focos.reduce((c, f, i) => mistura3(c, BRILHO_APP[i], f), BRILHO), pe = emPe();
+    const brilho = focos.reduce((c, f, i) => mistura3(c, BRILHO_APP[apps[i]], f), BRILHO), pe = emPe();
     gl.uniformMatrix4fv(U.uVP, false, cam.VP); gl.uniform2f(U.uTela, W, A); gl.uniform3fv(U.uOlho, cam.olho);
     gl.uniform3fv(U.uL, norm([LUZ[0] + S.mx * .16, LUZ[1] + S.my * -.12, LUZ[2]]));
     gl.uniform3fv(U.uBrilho, brilho); gl.uniform3f(U.uFoco, (pe ? .62 : .74) + S.mx * .05, (pe ? .42 : mistura(.79, .56, trava(S.P))) - S.my * .04, .36);
@@ -423,11 +441,11 @@ export function criarPalco(tela, { parado = false } = {}) {
     const vai = (v, a, k) => parado || Math.abs(a - v) < .0004 ? a : v + (a - v) * (1 - Math.exp(-k * dt));
     S.P = vai(S.P, parado ? Math.round(S.alvo) : S.alvo, 7); S.mx = vai(S.mx, S.amx, 4); S.my = vai(S.my, S.amy, 4);
     S.passa = S.passa.map((v, i) => vai(v, S.sobre === i ? 1 : 0, 9));
-    S.act = S.act.map((v, i) => {
-      const perto = Math.abs(S.P - ORDEM.indexOf(i) - 1) < .36 || (S.P > 4.7 && S.sobre === i);
+    S.act = S.act.map((v, k) => {
+      const perto = Math.abs(S.P - k - 1) < .36 || (S.P > N + .7 && S.sobre === ORDEM[k] && appDe(ORDEM[k]) === k);
       const novo = parado ? (perto ? 9 : 0) : perto ? Math.min(v + dt, 17) : Math.max(0, Math.min(v, .5) - dt * 1.6);
       // depois do gesto principal, só a Capitu (que pisca) continua pedindo quadros
-      if (novo !== v && (!perto || novo < 2.6 || i === 0)) sujo = true;
+      if (novo !== v && (!perto || novo < 2.6 || k === 1)) sujo = true;
       return novo;
     });
     if (resumo() !== antes) sujo = true;

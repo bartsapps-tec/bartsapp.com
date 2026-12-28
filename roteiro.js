@@ -1,5 +1,5 @@
 // Liga a página ao palco 3D: rolagem, mouse, toque e o nome que acende com a esfera.
-import { criarPalco, ORDEM } from './palco.js';
+import { criarPalco, ORDEM } from './palco.js?v=2';
 
 const raiz = document.documentElement, $ = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,21 +14,21 @@ const seta = () => $('.subir').classList.toggle('sim', scrollY > innerHeight * .
 addEventListener('scroll', seta, { passive: true }); seta();
 
 if (!palco) sem3d(); else {
-  const secoes = todos('main > section'), letras = todos('.nome path:not(.apostrofo)'), apostrofo = $('.apostrofo');
+  const secoes = todos('main > section'), FIM = secoes.length - 1, letras = todos('.nome path:not(.apostrofo)'), apostrofo = $('.apostrofo');
   const depois = [$('.frase'), $('.capa .botao')];
   let centros = [], paradas = [], P = 0, mouse = null;
 
   function mede() {
     const y = scrollY, tela = innerHeight;
-    paradas = secoes.map((s, i) => { const r = s.getBoundingClientRect(), topo = r.top + y; return [topo, i === 0 || i === 5 ? topo : topo + r.height - tela]; });
+    paradas = secoes.map((s, i) => { const r = s.getBoundingClientRect(), topo = r.top + y; return [topo, i === 0 || i === FIM ? topo : topo + r.height - tela]; });
     const n = $('.nome').getBoundingClientRect();
     centros = letras.map(l => { const r = l.getBoundingClientRect(); return r.left + r.width / 2; });
     palco.nome({ x1: n.right, y: n.top + y + n.height * .42 });
   }
-  // 0 = capa, 1 a 4 = aplicativos, 5 = empresa; cada parada segura um trecho da rolagem
+  // 0 = capa, depois os aplicativos, FIM = empresa; cada parada segura um trecho da rolagem
   function onde() {
-    const y = scrollY; let i = 0; while (i < 5 && y >= paradas[i + 1][0]) i++;
-    if (i === 5 || y <= paradas[i][1]) return i;
+    const y = scrollY; let i = 0; while (i < FIM && y >= paradas[i + 1][0]) i++;
+    if (i === FIM || y <= paradas[i][1]) return i;
     return i + Math.min(1, (y - paradas[i][1]) / Math.max(1, paradas[i + 1][0] - paradas[i][1]));
   }
   const acende = e => e.classList.add('acesa');
@@ -36,11 +36,11 @@ if (!palco) sem3d(); else {
   // o texto que sai some junto com a câmera, antes de chegar ao menu
   const menu = $('.topo'), textos = [[$('.capa'), 0], ...todos('.texto').map((t, i) => [t, i + 1])];
   function some() { for (const [t, i] of textos) { const v = Math.max(0, Math.min(1, (.36 - Math.abs(P - i)) / .2)); t.style.opacity = v; t.style.visibility = v ? '' : 'hidden'; }
-    const v = Math.max(0, 1 - Math.max(0, scrollY - (paradas[5]?.[0] ?? 1e9)) / 90); menu.style.opacity = v; menu.style.visibility = v ? '' : 'hidden'; }
+    const v = Math.max(0, 1 - Math.max(0, scrollY - (paradas[FIM]?.[0] ?? 1e9)) / 90); menu.style.opacity = v; menu.style.visibility = v ? '' : 'hidden'; }
   function rola() { P = onde(); some(); palco.rolar(P); if (mouse) passa(mouse); }
   function passa(e) {
     mouse = e; palco.mouse(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
-    const livre = (P < .3 || P > 4.8) && !e.target.closest?.('a, h1, h2, p, footer'), i = livre ? palco.pecaEm(e.clientX, e.clientY) : -1;
+    const livre = (P < .3 || P > FIM - .2) && !e.target.closest?.('a, h1, h2, p, footer'), i = livre ? palco.pecaEm(e.clientX, e.clientY) : -1;
     palco.sobre(i); raiz.classList.toggle('mao', i >= 0); return i;
   }
 
